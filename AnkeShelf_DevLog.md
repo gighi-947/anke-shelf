@@ -66,6 +66,13 @@
 
 ## 4. 最近流水
 
+### 2026-11-28 Android：Dependabot 依赖升级批
+
+- **处理**：合并 Gradle Wrapper、Coil、Kotlin、AndroidX Core、AGP 的补丁升级；共享版本目录冲突的 AGP PR 先由 Dependabot rebase，重跑检查后再合。
+- **验证**：每个合并提交的主分支 Android CI 均通过，覆盖 JVM 单测、Debug/Release 构建、R8/ProGuard 与 API 26 跨端阅读回归；rebase 后 Contracts/Windows 检查亦通过。
+- **暂缓**：Windows 的 Pillow、curl-cffi、setuptools、ebooklib PR 不合并；Dependabot 只改 `requirements*.in`，未同步哈希锁，当前 CI 仍安装旧版，需先补锁再验证。
+- **本地痕迹**：Gradle Wrapper PR 的 `gradlew.bat` 在仓库中带 CRLF，与 `.gitattributes` 的规范化意图冲突，Windows checkout 持续显示仅换行符差异；随本批维护提交归一。
+
 ### 2026-10-17 发布：Windows v1.8.0 / Android v1.5.0（首个测试版本）
 
 - **内容**：用户反馈修复批（折叠截断 / 表情图源 / EPUB 图片链路与 OOM /
