@@ -6,4 +6,4 @@ ebooklib==0.21
 curl_cffi==0.17.0
 Pillow==13.0.0
 jsonschema==4.26.0
-cryptography==50.0.2
+cryptography==51.0.1
